@@ -1,0 +1,2 @@
+let artistsArray = []
+let oneArtist = ""
