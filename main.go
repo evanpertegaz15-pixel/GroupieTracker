@@ -22,6 +22,11 @@ type MemberData struct {
 }
 
 func main() {
+	resp, err := http.Get("https://groupietrackers.herokuapp.com/api")
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
 	http.HandleFunc("/", handlerHome)
 	http.HandleFunc("/search", handlerSearch)
 	http.HandleFunc("/member", handlerMember)
