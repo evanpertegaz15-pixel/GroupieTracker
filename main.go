@@ -15,6 +15,10 @@ type SearchData struct {
 
 type MemberData struct {
 	Title string
+	GroupName	string
+	Members	[]string
+	CreationDate	int
+	FirstAlbum	string
 }
 
 func main() {
@@ -47,6 +51,10 @@ func handlerMember(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("pages/member.html"))
 	data := MemberData{
 		Title: "Groupie",
+		GroupName: "Queen",
+		Members: []string{"Freddie"},
+		CreationDate: 1900,
+		FirstAlbum: "11/02/1903",
 	}
 	tmpl.Execute(w, data)
 }
