@@ -1,12 +1,12 @@
 package main
 
 import (
-	"net/http"
 	"html/template"
+	"net/http"
 )
 
 type HomeData struct {
-	Title	string
+	Title string
 }
 
 type SearchData struct {
@@ -18,13 +18,13 @@ type MemberData struct {
 }
 
 func main() {
-    http.HandleFunc("/", handlerHome)
+	http.HandleFunc("/", handlerHome)
 	http.HandleFunc("/search", handlerSearch)
 	http.HandleFunc("/member", handlerMember)
 	http.Handle("/pages/", http.StripPrefix("/pages/", http.FileServer(http.Dir("pages"))))
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static")))) // get local directory "static"
-	http.Handle("/img/", http.StripPrefix("/img/", http.FileServer(http.Dir("img")))) // get local directory "img"
-	http.ListenAndServe(":8080", nil) // start server on port 8080
+	http.Handle("/img/", http.StripPrefix("/img/", http.FileServer(http.Dir("img"))))          // get local directory "img"
+	http.ListenAndServe(":8080", nil)                                                          // start server on port 8080
 }
 
 func handlerHome(w http.ResponseWriter, r *http.Request) {
