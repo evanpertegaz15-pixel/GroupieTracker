@@ -6,6 +6,7 @@ import (
 	"net/http"
 )
 
+// Links to sub-APIs
 type ApiData struct {
 	Artists	string	`json:"artists"`
 	Locations	string	`json:"locations"`
@@ -13,6 +14,7 @@ type ApiData struct {
 	Relation	string	`json:"relation"`
 }
 
+// Main data of the API
 type Data struct {
 	Artists	[]Artist
 	Locations	[]Location
@@ -20,6 +22,7 @@ type Data struct {
 	Relation	[]Relation
 }
 
+// Data from artists
 type Artist struct {
 	ID	int	`json:"id"`
 	Image	string	`json:"image"`
@@ -32,49 +35,61 @@ type Artist struct {
 	Relations	string	`json:"relations"`
 }
 
+// Wrapper of locations' index
 type LocationWrapper struct {
 	Index	[]Location	`json:"index"`
 }
 
+// Data from locations
 type Location struct {
 	ID	int	`json:"id"`
 	Locations	[]string	`json:"locations"`
 	Dates	string	`json:"dates"`
 }
 
+// Wrapper of dates' index
 type DateWrapper struct {
 	Index	[]Date	`json:"index"`
 }
 
+// Data from dates
 type Date struct {
 	ID	int	`json:"id"`
 	Dates	[]string	`json:"dates"`
 }
 
+// Wrapper of relation's index
 type RelationWrapper struct {
 	Index	[]Relation	`json:"index"`
 }
 
+// Data from relation
 type Relation struct {
 	ID	int	`json:"id"`
 	DatesLocations	map[string][]string	`json:"datesLocations"`
 }
 
+// Data for home.html
 type HomeData struct {
 	Data	Data
 	Title string
 }
 
+// Data for search.html
 type SearchData struct {
 	Data	Data
 	Title string
 }
 
+// Data for member.html
 type MemberData struct {
 	Data	Data
 	Title string
 }
 
+/*
+* Launches the server.
+*/
 func main() {
 	http.HandleFunc("/", handlerHome)
 	http.HandleFunc("/search", handlerSearch)
@@ -85,6 +100,11 @@ func main() {
 	http.ListenAndServe(":8080", nil)                                                          // start server on port 8080
 }
 
+/*
+* Generates home page.
+* w : http.ResponseWriter = the page writer
+* r : *http.Request = the page requester
+*/
 func handlerHome(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("pages/home.html"))
 	apiData, err := getApiData("https://groupietrackers.herokuapp.com/api")
@@ -96,6 +116,11 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, data)
 }
 
+/*
+* Generates search page.
+* w : http.ResponseWriter = the page writer
+* r : *http.Request = the page requester
+*/
 func handlerSearch(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("pages/search.html"))
 	apiData, err := getApiData("https://groupietrackers.herokuapp.com/api")
@@ -107,6 +132,11 @@ func handlerSearch(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, data)
 }
 
+/*
+* Generates member page.
+* w : http.ResponseWriter = the page writer
+* r : *http.Request = the page requester
+*/
 func handlerMember(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("pages/member.html"))
 	apiData, err := getApiData("https://groupietrackers.herokuapp.com/api")
@@ -118,6 +148,11 @@ func handlerMember(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, data)
 }
 
+/*
+* Gathers all the API's data.
+* apiPath : string = path / link to the API
+* return = Data, the API data ; error, an error if it occurs
+*/
 func getApiData(apiPath string) (Data, error) {
 	var data Data
 	resp, err := http.Get(apiPath)
@@ -156,6 +191,10 @@ func getApiData(apiPath string) (Data, error) {
 	return data, nil
 }
 
+/*
+* Checks if an error has occured.
+* err : error = the error to check
+*/
 func checkError(err error) {
 	if err != nil {
 		panic(err)
