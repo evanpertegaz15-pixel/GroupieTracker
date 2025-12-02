@@ -73,10 +73,6 @@ type SearchData struct {
 type MemberData struct {
 	Data	Data
 	Title string
-	GroupName	string
-	Members	[]string
-	CreationDate	int
-	FirstAlbum	string
 }
 
 func main() {
@@ -102,7 +98,10 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 
 func handlerSearch(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("pages/search.html"))
+	apiData, err := getApiData("https://groupietrackers.herokuapp.com/api")
+	checkError(err)
 	data := SearchData{
+		Data: apiData,
 		Title: "Groupie",
 	}
 	tmpl.Execute(w, data)
@@ -110,12 +109,11 @@ func handlerSearch(w http.ResponseWriter, r *http.Request) {
 
 func handlerMember(w http.ResponseWriter, r *http.Request) {
 	tmpl := template.Must(template.ParseFiles("pages/member.html"))
+	apiData, err := getApiData("https://groupietrackers.herokuapp.com/api")
+	checkError(err)
 	data := MemberData{
+		Data: apiData,
 		Title: "Groupie",
-		GroupName: "Queen",
-		Members: []string{"Freddie"},
-		CreationDate: 1900,
-		FirstAlbum: "11/02/1903",
 	}
 	tmpl.Execute(w, data)
 }
