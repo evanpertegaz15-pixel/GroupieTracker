@@ -12,6 +12,9 @@
   align-items: center;
   gap: 20px;
 }
+.rounded{
+    border-radius: 50px;
+}
 .title {
   font-size: 2.5rem;
   margin: 0;
