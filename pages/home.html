@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en">
-    
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,23 +12,41 @@
 </head>
 
 <body>
+
+
     <header class="head">
 
-        <h1>{{.Title}}</h1>
+        <div class="bloc-titre">
+            <h1 class="title">{{.Title}}</h1>
+        </div>
 
         <form action="search.html" method="post">
             <input type="text" name="q" placeholder="Find your group"/>
             <button type="submit">Send</button>
         </form>
 
-        <div>
-            <a href="/search">Search</a>
-            <a href="/member">Member</a>
-        </div>
 
     </header>
 
-    <nav></nav>
+    <nav class="nav">
+        <div>
+            <h2>News</h2>
+        </div>
+
+        <div class="center">
+            <div class="shadow">
+                <p>image</p>
+                <p>nom du groupe</p>
+            </div>
+            <div class="shadow">
+                <p>creation du groupe</p>
+                <p>premier album</p>
+            </div>
+            <div class="shadow">
+                <p>concert</p>
+            </div>
+        </div>
+    </nav>
     
 
 </body>
