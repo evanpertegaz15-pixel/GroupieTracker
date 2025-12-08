@@ -14,5 +14,8 @@
     <p>Their members are : {{(index .Data.Artists 8).Members}}</p>
     <p>It's been created in {{(index .Data.Artists 8).CreationDate}}</p>
     <p>Their first album was published the {{(index .Data.Artists 8).FirstAlbum}} (DD/MM/YYYY)</p>
+    {{ range $loc, $date := (index .Data.Relation 2).DatesLocations}}
+    <p>{{ $loc }} : {{ $date }}</p>
+    {{ end }}
 </body>
 </html>
