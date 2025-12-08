@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GroupieTracker</title>
     <link rel="icon" href="../img/logo_groupie.ico" type="image/x-icon">
+    <script src="../static/script.js"></script>
 </head>
 <body>
+    {{ range .Data.Artists }}
+    <script>
+        groupsArray.push("{{ .Name }}")
+        creationDatesArray.push("{{ .CreationDate }}")
+        firstAlbumsArray.push("{{ .FirstAlbum }}")
+    </script>
+    {{ end }}
     <p>{{.Title}}</p>
     <a href="/home">Home</a>
     <a href="/search">Search</a>
