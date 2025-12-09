@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Carte avec plusieurs villes</title>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    </head>
+    <body>
+        <div id="map" style="height:500px;"></div>
+        <script>
+            var map = L.map('map').setView([20, 0], 2); // init map and view
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors'}).addTo(map); // server url for background
+            var cities = [
+                {name: "Paris", coords: [48.8566, 2.3522]},
+                {name: "Berlin", coords: [52.5200, 13.4050]},
+                {name: "Madrid", coords: [40.4168, -3.7038]},
+                {name: "Rome", coords: [41.9028, 12.4964]}
+            ];
+            var markers = [];
+            cities.forEach(city => {
+                var marker = L.marker(city.coords).addTo(map).bindPopup(city.name); // adds the marker to the map
+                markers.push(marker);
+            });
+            var group = L.featureGroup(markers);
+            map.fitBounds(group.getBounds()); // adjust view to show all markers
+        </script>
+    </body>
+</html>
