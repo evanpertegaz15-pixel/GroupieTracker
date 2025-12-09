@@ -6,38 +6,24 @@
     <title>GroupieTracker</title>
     <link rel="icon" href="../img/logo_groupie.ico" type="image/x-icon">
     <script src="../static/script.js" defer></script>
-    <script src="../static/script.js"></script>
-    <link rel="stylesheet" href="../static/home.css">
-    <link rel="stylesheet" href="../static/header.css">
+      <link rel="stylesheet" href="../static/home.css">
 </head>
 <body>
-
-     <header class="head">
-        
-
-            <div class="bloc-titre">
-                <a href="/home" class="lien-home">
-                <img src="../img/logo_groupie.ico" width="100" height="100" class="rounded">
-                <h1 class="title">{{.Title}}</h1>
-                </a>
-            </div>
-
-        
-
-        <form action="/search" method="post" class="bar">
-            <input type="text" name="searchbar" placeholder="Find your group"/>
-        </form>
-
-
-       <div class="fake"></div>
-
-
-    </header>
-
+>>>>>>> refs/remotes/origin/main
     <script>
-        var groupsArray = [
+        var groupsNameArray = [
             {{ range $i, $artist := .Data.Artists }}
                 "{{ $artist.Name }}",
+            {{ end }}
+        ];
+        var groupsImageArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "<img src='{{ $artist.Image }}' width='200' height='200' class='rounded'>",
+            {{ end }}
+        ];
+        var groupsMembersArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "{{ $artist.Members }}",
             {{ end }}
         ];
         var creationDatesArray = [
@@ -50,16 +36,20 @@
                 "{{ $artist.FirstAlbum }}",
             {{ end }}
         ];
+        var relationArray = [
+            {{ range $i, $relation := .Data.Relation }}
+                "{{ $relation.DatesLocations }}",
+            {{ end }}
+        ];
     </script>
     <p>{{.Title}}</p>
     <a href="/home">Home</a>
     <a href="/search">Search</a>
     <p id="groupName"></p>
+    <p id="groupImage"></p>
+    <p id="groupMembers"></p>
     <p id="creationDate"></p>
     <p id="firstAlbum"></p>
-    <p>Their members are : {{(index .Data.Artists 8).Members}}</p>
-    {{ range $loc, $date := (index .Data.Relation 2).DatesLocations}}
-    <p>{{ $loc }} : {{ $date }}</p>
-    {{ end }}
+    <p id="relation"></p>
 </body>
 </html>
