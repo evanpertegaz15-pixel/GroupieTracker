@@ -1,52 +1,48 @@
-.head {
-   display: flex;
-  align-items: center;
-  justify-content: center; /* <-- au lieu de space-between */
-  width: 100%;
-  padding: 0 16px;
-  min-height: 100px;
-}
-.bloc-titre, .fake {
-  flex: 1;
-}
-.rounded{
-    border-radius: 50px;
-}
-.title {
-  font-size: 2.5rem;
-  margin: 0;
-}
-.bar {
-  display: flex;
-  gap: 8px;
-  flex: 1;           /* <- elle aussi prend 1 part */
-  justify-content: center;
-}
 
-.nav{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
+nav{
+   margin-top: 180px; /* espace entre le header violet et le titre */
+  text-align: center;
+
+}
+nav h2 {
+ font-size: 32px;
+  margin-bottom: 40px; /* espace entre le titre et les cartes */
+  color: #333;
+  font-weight: bold;
+  padding-top: 20px;
+
 }
 .center {
   display: flex;
-  flex-direction: row;
   justify-content: center;
-  align-items: center;
-  gap: 20px;
+  gap: 40px;
+  flex-wrap: nowrap; /* utile si l’écran est petit */
+  max-width: 800px;
+  margin: auto
+
 }
-.shadow{
-  /*visibility & structure*/
-  background: #ffffff;
+.card {
+background: #ffffff;
   border: 1px solid #d9d9d9;
-  border-radius: 8px;
-  /*shadow effect*/
+  border-radius: 12px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  /*space & dimension*/
-  padding: 16px;
-  max-width: 640px;
-  /*position (center)*/
-  margin: 24px auto;
+  padding: 24px;
+  width: 200px; /* largeur fixe pour une forme verticale */
+  height: 280px; /* hauteur fixe pour la forme debout */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.3s ease;
+
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card p {
+  margin: 10px 0;
+  font-size: 16px;
+  color: #444;
 }
