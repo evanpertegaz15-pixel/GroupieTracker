@@ -13,6 +13,39 @@
 </head>
 
 <body>
+     <script>
+        var groupsNameArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "{{ $artist.Name }}",
+            {{ end }}
+        ];
+        var groupsImageArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "<img src='{{ $artist.Image }}' width='200' height='200' class='rounded'>",
+            {{ end }}
+        ];
+        var groupsMembersArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "{{ $artist.Members }}",
+            {{ end }}
+        ];
+        var creationDatesArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "{{ $artist.CreationDate }}",
+            {{ end }}
+        ];
+        var firstAlbumsArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "{{ $artist.FirstAlbum }}",
+            {{ end }}
+        ];
+        var relationArray = [
+            {{ range $i, $relation := .Data.Relation }}
+                "{{ $relation.DatesLocations }}",
+            {{ end }}
+        ];
+    </script>
+    
 
 
     <header class="head">
@@ -43,8 +76,8 @@
 
         <div class="center">
             <div class="card">
-                <p>image</p>
-                <p>nom du groupe</p>
+                <img id="groupImage" src='{{ $artist.Image }}' width='200' height='200' class='rounded'>
+                <p>{{ $artist.Name }}</p>
             </div>
             <div class="card">
                 <p>creation du groupe</p>
