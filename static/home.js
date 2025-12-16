@@ -1,0 +1,1 @@
+document.getElementById("groupImage").innerHTML = groupsImageArray[groupIndex]

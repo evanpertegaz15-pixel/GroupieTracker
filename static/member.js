@@ -1,7 +1,4 @@
-//let groupsArray = []
-//let creationDatesArray = []
-//let firstAlbumsArray = []
-let oneArtist = "Queen"
+let oneArtist = sessionStorage.getItem('oneArtist') || '' //gets the value stored in sessionStorage, else gets ''
 let groupIndex = groupsNameArray.indexOf(oneArtist)
 
 if (groupIndex !== -1) { // checks value and type
