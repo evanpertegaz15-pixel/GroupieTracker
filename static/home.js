@@ -1,2 +1,2 @@
-document.getElementById("groupName").textContent = "The group's name is " + groupsNameArray[groupIndex] + "."
-document.getElementById("groupImage").innerHTML = groupsImageArray[groupIndex]
+document.getElementById("groupName").textContent = groupsNameArray[0]
+document.getElementById("groupImage").innerHTML = groupsImageArray[0]
