@@ -16,22 +16,16 @@
 
 
     <header class="head">
-        
 
-            <div class="bloc-titre">
-                <a href="/home" class="lien-home">
+        <div class="bloc-titre">
+            <a href="/home" class="lien-home">
                 <img src="../img/logo_groupie.ico" width="100" height="100" class="rounded">
                 <h1 class="title">{{.Title}}</h1>
-                </a>
-            </div>
-
-        
-    
-
-        
+            </a>
+        </div>
 
         <form action="/search" method="post" class="bar">
-            <input type="text" name="searchbar" placeholder="Find your group"/>
+            <input type="text" name="searchbar" placeholder="Find your group"  autocomplete="off"/>
         </form>
 
 
@@ -41,8 +35,9 @@
     </header>
 
     <nav>
+
         <div>
-               <h2>News</h2>
+            <h2>News</h2>
         </div>
          
 
