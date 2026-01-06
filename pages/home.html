@@ -23,8 +23,12 @@
             {{ end }}
         ];
         var groupsMembersArray = [
-            {{ range $i, $artist := .Data.Artists }}
-                "{{ $artist.Members }}",
+            {{ range $artist := .Data.Artists }}
+            [
+                {{ range $artist.Members}}
+                    "{{ . }} ",
+                {{ end }}
+            ],
             {{ end }}
         ];
         var creationDatesArray = [
@@ -61,16 +65,18 @@
             <h2>News</h2>
         </div>
         <div class="center">
+            <a href="/member">
+                <div class="card">
+                    <p id="groupImage"></p>
+                    <p id="groupName"></p>
+                </div>
+            </a>
             <div class="card">
-                <p id="groupImage"></p>
-                <p id="groupName"></p>
+                <p id="groupCreation"></p>
+                <p id="groupAlbum"></p>
             </div>
             <div class="card">
-                <p>creation du groupe</p>
-                <p>premier album</p>
-            </div>
-            <div class="card">
-                <p>concert</p>
+                <p id="groupMembers"></p>
             </div>
         </div>
     </nav>
