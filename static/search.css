@@ -3,7 +3,7 @@ nav {
     text-align: center;
 }
 
-.center a {
+.center > div {
     display: flex;
     flex-direction: row;
     justify-content: center;
