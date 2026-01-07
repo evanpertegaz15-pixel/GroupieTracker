@@ -14,12 +14,10 @@ if (search && search.trim() !== '') {
     const resultsCards = document.getElementById('resultsCards')
     resultsCards.innerHTML = ""
     results.forEach(result => {resultsCards.innerHTML += `
-        <a href="/member">
-            <div id="resultCard" class="card">
-                ${result.image} 
-                ${result.name}
-            </div>
-        </a>
+        <div class="card" data-name="${result.name}">
+            ${result.image} 
+            <p>${result.name}</p>
+        </div>
         `
     })
 }
@@ -47,3 +45,42 @@ document.getElementById("groupImageFive").innerHTML = groupsImageArray[randomGro
 document.getElementById("groupNameFive").textContent = groupsNameArray[randomGroupFive]
 document.getElementById("groupImageSix").innerHTML = groupsImageArray[randomGroupSix]
 document.getElementById("groupNameSix").textContent = groupsNameArray[randomGroupSix]
+document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+        console.log("CLICK SUR CARD :", card);
+        console.log("dataset.name =", card.dataset.name);
+        console.log("dataset.id =", card.dataset.id);
+        if (card.dataset.name) {
+            sessionStorage.setItem('oneArtist', card.dataset.name)
+        }
+        if (card.dataset.id) {
+            switch(card.dataset.id) {
+                case "1":
+                    sessionStorage.setItem('randomGroupIndex', randomGroupOne)
+                    sessionStorage.setItem('oneArtist', groupsNameArray[randomGroupOne])
+                    break;
+                case "2":
+                    sessionStorage.setItem('randomGroupIndex', randomGroupTwo)
+                    sessionStorage.setItem('oneArtist', groupsNameArray[randomGroupTwo])
+                    break;
+                case "3":
+                    sessionStorage.setItem('randomGroupIndex', randomGroupThree)
+                    sessionStorage.setItem('oneArtist', groupsNameArray[randomGroupThree])
+                    break;
+                case "4":
+                    sessionStorage.setItem('randomGroupIndex', randomGroupFour)
+                    sessionStorage.setItem('oneArtist', groupsNameArray[randomGroupFour])
+                    break;
+                case "5":
+                    sessionStorage.setItem('randomGroupIndex', randomGroupFive)
+                    sessionStorage.setItem('oneArtist', groupsNameArray[randomGroupFive])
+                    break;
+                case "6":
+                    sessionStorage.setItem('randomGroupIndex', randomGroupSix)
+                    sessionStorage.setItem('oneArtist', groupsNameArray[randomGroupSix])
+                    break;
+            }
+        }
+        window.location.href = "/member"
+    })
+})

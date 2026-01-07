@@ -1,7 +1,7 @@
 let oneArtist = sessionStorage.getItem('oneArtist') || '' //gets the value stored in sessionStorage, else gets ''
 let groupIndex = groupsNameArray.indexOf(oneArtist)
-if (groupIndex == -1) { 
-    groupIndex = sessionStorage.getItem('randomGroupIndex') || -1
+if (groupIndex === -1) {
+    groupIndex = Number(sessionStorage.getItem('randomGroupIndex')) || -1
 }
 if (groupIndex !== -1) { // checks value and type
     document.getElementById("groupName").textContent = "The group's name is " + groupsNameArray[groupIndex] + "."
