@@ -7,8 +7,10 @@ nav {
     display: none;
 }
 
-#resultCard {
-    display: none;
+#resultsCards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .center > div {

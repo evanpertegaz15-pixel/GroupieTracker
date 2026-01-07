@@ -3,12 +3,25 @@ const resultCard = document.getElementById('resultCard')
 const search = sessionStorage.getItem('oneArtist')
 if (search && search.trim() !== '') {
     resultTitle.style.display = 'block'
-    resultCard.style.display = 'block'
-    const index = groupsNameArray.findIndex(name => name.toLowerCase().includes(search.toLowerCase()))
-    if (index !== -1) {
-        document.getElementById('resultImage').innerHTML = groupsImageArray[index]
-        document.getElementById('resultName').textContent = groupsNameArray[index]
+    const searchToLower = search.toLowerCase()
+    const results = []
+    for (let i = 0; i < groupsNameArray.length; i++) {
+        const name = groupsNameArray[i].toLowerCase()
+        if (name.includes(searchToLower)) {
+            results.push({ id: groupsIdArray[i], name: groupsNameArray[i], image: groupsImageArray[i] })
+        }
     }
+    const resultsCards = document.getElementById('resultsCards')
+    resultsCards.innerHTML = ""
+    results.forEach(result => {resultsCards.innerHTML += `
+        <a href="/member">
+            <div id="resultCard" class="card">
+                ${result.image} 
+                ${result.name}
+            </div>
+        </a>
+        `
+    })
 }
 const randomGroupOne = Math.floor(Math.random() * 11)
 sessionStorage.setItem("randomGroupOne", randomGroupOne)
