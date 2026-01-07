@@ -3,6 +3,14 @@ nav {
     text-align: center;
 }
 
+#resultTitle {
+    display: none;
+}
+
+#resultCard {
+    display: none;
+}
+
 .center > div {
     display: flex;
     flex-direction: row;

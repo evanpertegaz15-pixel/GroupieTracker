@@ -12,6 +12,11 @@
 </head>
 <body>
     <script>
+        var groupsIdArray = [
+            {{ range $i, $artist := .Data.Artists }}
+                "{{ $artist.ID }}",
+            {{ end }}
+        ];
         var groupsNameArray = [
             {{ range $i, $artist := .Data.Artists }}
                 "{{ $artist.Name }}",
@@ -36,7 +41,14 @@
         <div class="fake"></div>
     </header>
     <nav>
-        <h3>Some suggestions :</h3>
+        <h3 id="resultTitle">Search results :</h3>
+        <a href="/member">
+            <div id="resultCard" class="card">
+                <p id="resultImage"></p>
+                <p id="resultName"></p>
+            </div>
+        </a>
+        <h3 id="suggestionsTitle">Some suggestions :</h3>
         <div class="center">
             <div id="firstRow">
                 <a href="/member">
