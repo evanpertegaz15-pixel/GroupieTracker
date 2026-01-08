@@ -21,7 +21,7 @@ if (groupIndex !== -1) { // checks value and type
     relationSplitted.forEach(rel => {
         const parts = rel.split(":") //splits each relation into two parts: location and date(s)
         if (parts.length < 2) return
-        const location = parts[0].replace(/_/g, " ").replace(/-/g, " ") //replaces underscores and dashes with spaces
+        const location = parts[0].replace(/_/g, " ").replace(/-/g, " ").split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ") //replaces underscores and dashes with spaces
         const dates = parts[1].replace("[", "").replace("]", "").split(" ").filter(Boolean).map(date => {
             const [day, month, year] = date.split("-")
             return `${day}/${month}/${year}` //formats date as DD/MM/YYYY
