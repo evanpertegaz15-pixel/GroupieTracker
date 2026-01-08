@@ -1,0 +1,73 @@
+body {
+    background-image: url('../img/groupie_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-color: #2e004f;
+}
+
+.group-page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px;
+  color: #fff;
+  font-family: 'Caveat', cursive;
+}
+
+#groupName {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.groupHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.groupMembers {
+  flex: 1;
+}
+
+.groupMembers h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.groupMembers ul {
+  list-style: none;
+  padding-left: 0;
+  line-height: 1.6;
+}
+
+.subtitle {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+#groupImage {
+  max-width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.groupDetails {
+  margin-top: 40px;
+  font-size: 1.1rem;
+}
+
+.groupDetails h2 {
+  font-size: 1.5rem;
+  margin-top: 20px;
+}
+
+.groupDetails ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.groupDetails li::before {
+  content: "📍 ";
+}

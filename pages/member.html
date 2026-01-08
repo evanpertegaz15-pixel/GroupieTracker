@@ -7,6 +7,7 @@
     <link rel="icon" href="../img/logo_groupie.ico" type="image/x-icon">
     <link rel="stylesheet" href="../static/home.css">
     <link rel="stylesheet" href="../static/header.css">
+    <link rel="stylesheet" href="../static/member.css">
     <script src="../static/searchbar.js" defer></script>
     <script src="../static/member.js" defer></script>
 </head>
@@ -23,8 +24,12 @@
             {{ end }}
         ];
         var groupsMembersArray = [
-            {{ range $i, $artist := .Data.Artists }}
-                "{{ $artist.Members }}",
+            {{ range $artist := .Data.Artists }}
+            [
+                {{ range $artist.Members}}
+                    "{{ . }} ",
+                {{ end }}
+            ],
             {{ end }}
         ];
         var creationDatesArray = [
@@ -57,13 +62,40 @@
             <a href="/search" id="searchPageBtn">Search page</a>
         </div>
     </header>
-    <nav>
-        <p id="groupName"></p>
-        <p id="groupImage"></p>
+    <nav id="content">
         <p id="groupMembers"></p>
         <p id="creationDate"></p>
         <p id="firstAlbum"></p>
         <p id="relation"></p>
+        <h1 id="groupName"></h1>
+        <div class="group-page">
+        <div class="groupHeader">
+            <div class="groupMembers">
+                <h2 class="subtitle">Members</h2>
+                <ul>
+                    <li>Jacob Hemphill</li>
+                    <li>Bob Jefferson</li>
+                    <li>Ryan "Byrd" Berty</li>
+                    <li>Ken Brownell</li>
+                    <li>Patrick O'Shea</li>
+                    <li>Hellman Escorcia</li>
+                    <li>Rafael Rodriguez</li>
+                    <li>Trevor Young</li>
+                </ul>
+            </div>
+            <p id="groupImage"></p>
+        </div>
+        <div class="groupDetails">
+            <p><strong>Création :</strong> 1997</p>
+            <p><strong>Premier album :</strong> 05/06/2002</p>
+            <h2>Prochaines dates</h2>
+            <ul>
+                <li>Nouméa, Nouvelle-Calédonie — 15/11/2019</li>
+                <li>Papeete, Polynésie française — 16/11/2019</li>
+                <li>Playa del Carmen, Mexique — 05/12 → 09/12/2019</li>
+            </ul>
+        </div>
+        </div>
     </nav>
 </body>
 </html>
