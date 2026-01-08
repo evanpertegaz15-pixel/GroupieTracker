@@ -1,7 +1,7 @@
 .head {
    display: flex;
   align-items: center;
-  justify-content: center; /* <-- au lieu de space-between */
+  justify-content: center;
   width: 100%;
   padding: 0 16px;
   min-height: 100px;
@@ -23,7 +23,7 @@
 .bar {
   display: flex;
   gap: 8px;
-  flex: 1;           /* <- elle aussi prend 1 part */
+  flex: 1;
   justify-content: center;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -32,7 +32,7 @@
 }
 
 .bar input {
-  flex: 1;                /* l’input prend toute la place */
+  flex: 1;
   border: none;
   padding: 10px;
   border-radius: 6px;
@@ -58,4 +58,24 @@ header {
   text-decoration: none;
   color: inherit;
   display: inline-block;
+}
+
+#searchPageBtn {
+    background-color: transparent;
+    color: #ffffff;
+    font-style: italic;
+    font-family: 'Caveat', cursive;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+#searchPageBtn:hover {
+    background-color: #ffffff;
+    color: #6a1b9a;
+    transform: scale(1.05);
 }

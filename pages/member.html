@@ -53,12 +53,11 @@
         <form action="/search" method="post" class="bar">
             <input id="searchbar" type="text" name="searchbar" placeholder="Find your group" autocomplete="off"/>
         </form>
-       <div class="fake"></div>
+        <div class="bloc-titre">
+            <a href="/search" id="searchPageBtn">Search page</a>
+        </div>
     </header>
     <nav>
-        <p>{{.Title}}</p>
-        <a href="/home">Home</a>
-        <a href="/search">Search</a>
         <p id="groupName"></p>
         <p id="groupImage"></p>
         <p id="groupMembers"></p>
