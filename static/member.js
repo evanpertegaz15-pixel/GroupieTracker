@@ -14,10 +14,19 @@ if (groupIndex !== -1) { // checks value and type
     })
     document.getElementById("creationDate").innerHTML = "<strong>Created in :</strong> " + creationDatesArray[groupIndex]
     document.getElementById("firstAlbum").innerHTML = "<strong>First album published</strong> the " + firstAlbumsArray[groupIndex] + " (DD/MM/YYYY)."
-    const datesList = document.getElementById("relation")
-    relationArray[groupIndex].forEach(date => {
-        let listItem = document.createElement("li")
-        listItem.textContent = date
-        datesList.appendChild(listItem)
+    const relation = relationArray[groupIndex]
+    const relationCleaned = relation.replace(/^map\[/, "").replace(/\]$/, "") //removes 'map[' at the start and ']' at the end
+    const relationSplitted = relationCleaned.split(" ") //creates a list with each relation
+    let nextDates = ""
+    relationSplitted.forEach(rel => {
+        const parts = rel.split(":") //splits each relation into two parts: location and date(s)
+        if (parts.length < 2) return
+        const location = parts[0].replace(/_/g, " ").replace(/-/g, " ") //replaces underscores and dashes with spaces
+        const dates = parts[1].replace("[", "").replace("]", "").split(" ").filter(Boolean).map(date => {
+            const [day, month, year] = date.split("-")
+            return `${day}/${month}/${year}` //formats date as DD/MM/YYYY
+        }).join(", ")
+        nextDates += `<li><strong>${location}</strong> - ${dates}</li>`
     })
+    document.getElementById("relation").innerHTML = nextDates
 }
