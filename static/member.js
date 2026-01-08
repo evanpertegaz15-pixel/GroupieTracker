@@ -6,13 +6,18 @@ if (groupIndex === -1) {
 if (groupIndex !== -1) { // checks value and type
     document.getElementById("groupName").textContent = groupsNameArray[groupIndex]
     document.getElementById("groupImage").innerHTML = groupsImageArray[groupIndex]
-    const membersList = document.getElementById("membersList");
+    const membersList = document.getElementById("membersList")
     groupsMembersArray[groupIndex].forEach(member => {
-        let listItem = document.createElement("li");
-        listItem.textContent = member;
-        membersList.appendChild(listItem);
+        let listItem = document.createElement("li")
+        listItem.textContent = member
+        membersList.appendChild(listItem)
     })
-    document.getElementById("creationDate").textContent = "It's been created in " + creationDatesArray[groupIndex] + "."
-    document.getElementById("firstAlbum").textContent = "Their first album was published the " + firstAlbumsArray[groupIndex] + " (DD/MM/YYYY)."
-    document.getElementById("relation").textContent = "They will play in : " + relationArray[groupIndex] + "."
+    document.getElementById("creationDate").innerHTML = "<strong>Created in :</strong> " + creationDatesArray[groupIndex]
+    document.getElementById("firstAlbum").innerHTML = "<strong>First album published</strong> the " + firstAlbumsArray[groupIndex] + " (DD/MM/YYYY)."
+    const datesList = document.getElementById("relation")
+    relationArray[groupIndex].forEach(date => {
+        let listItem = document.createElement("li")
+        listItem.textContent = date
+        datesList.appendChild(listItem)
+    })
 }
