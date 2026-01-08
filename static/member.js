@@ -6,7 +6,12 @@ if (groupIndex === -1) {
 if (groupIndex !== -1) { // checks value and type
     document.getElementById("groupName").textContent = groupsNameArray[groupIndex]
     document.getElementById("groupImage").innerHTML = groupsImageArray[groupIndex]
-    document.getElementById("groupMembers").textContent = "Their members are : " + groupsMembersArray[groupIndex].join(", ") + "."
+    const membersList = document.getElementById("membersList");
+    groupsMembersArray[groupIndex].forEach(member => {
+        let listItem = document.createElement("li");
+        listItem.textContent = member;
+        membersList.appendChild(listItem);
+    })
     document.getElementById("creationDate").textContent = "It's been created in " + creationDatesArray[groupIndex] + "."
     document.getElementById("firstAlbum").textContent = "Their first album was published the " + firstAlbumsArray[groupIndex] + " (DD/MM/YYYY)."
     document.getElementById("relation").textContent = "They will play in : " + relationArray[groupIndex] + "."
