@@ -23,15 +23,15 @@ if (search && search.trim() !== '') {
 }
 const randomGroupOne = Math.floor(Math.random() * 11)
 sessionStorage.setItem("randomGroupOne", randomGroupOne)
-const randomGroupTwo = Math.floor(Math.random() * (21 - 11 + 1)) + 11
+const randomGroupTwo = Math.floor(Math.random() * (21 - 12 + 1)) + 12
 sessionStorage.setItem("randomGroupTwo", randomGroupTwo)
-const randomGroupThree = Math.floor(Math.random() * (31 - 21 + 1)) + 21
+const randomGroupThree = Math.floor(Math.random() * (31 - 22 + 1)) + 22
 sessionStorage.setItem("randomGroupThree", randomGroupThree)
-const randomGroupFour = Math.floor(Math.random() * (38 - 31 + 1)) + 31
+const randomGroupFour = Math.floor(Math.random() * (38 - 32 + 1)) + 32
 sessionStorage.setItem("randomGroupFour", randomGroupFour)
-const randomGroupFive = Math.floor(Math.random() * (45 - 38 + 1)) + 38
+const randomGroupFive = Math.floor(Math.random() * (45 - 39 + 1)) + 39
 sessionStorage.setItem("randomGroupFive", randomGroupFive)
-const randomGroupSix = Math.floor(Math.random() * (51 - 45 + 1)) + 45
+const randomGroupSix = Math.floor(Math.random() * (51 - 46 + 1)) + 46
 sessionStorage.setItem("randomGroupSix", randomGroupSix)
 document.getElementById("groupImageOne").innerHTML = groupsImageArray[randomGroupOne]
 document.getElementById("groupNameOne").textContent = groupsNameArray[randomGroupOne]
