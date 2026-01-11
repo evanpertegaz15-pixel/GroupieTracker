@@ -1,6 +1,6 @@
 ***Authors : BOURRE Jérôme, PERTEGAZ Evan***
 
-# PROJECT GROUPIETRACKER : Groupie
+# PROJECT GROUPIETRACKER : GroupieNebula
 
 ## Description :
 *Groupie* is a website which allow its users to track their favorite artists. Indeed, it shows differents groups with their quick history and future concert dates.

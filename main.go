@@ -111,7 +111,7 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 	checkError(err)
 	data := HomeData{
 		Data:  apiData,
-		Title: "Groupie",
+		Title: "GroupieNebula",
 	}
 	tmpl.Execute(w, data)
 }
@@ -127,7 +127,7 @@ func handlerSearch(w http.ResponseWriter, r *http.Request) {
 	checkError(err)
 	data := SearchData{
 		Data:  apiData,
-		Title: "Groupie",
+		Title: "GroupieNebula",
 	}
 	tmpl.Execute(w, data)
 }
@@ -143,7 +143,7 @@ func handlerMember(w http.ResponseWriter, r *http.Request) {
 	checkError(err)
 	data := MemberData{
 		Data:  apiData,
-		Title: "Groupie",
+		Title: "GroupieNebula",
 	}
 	tmpl.Execute(w, data)
 }
